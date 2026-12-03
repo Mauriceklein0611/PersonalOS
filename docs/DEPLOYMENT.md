@@ -38,6 +38,24 @@ kein Nachweis einer unabhängig aufbewahrten Exportdatei. Der 14-tägige
 Dogfood-Versuch, zwei manuelle Wiederherstellungsübungen im frischen Profil,
 Preview-Abnahme, Updatewechsel und Rollback bleiben offen.
 
+## Produktionsabgleich vom 03.12.2026
+
+Der lokale Build von `main@0dacd43` bestand. Die öffentliche Domain
+lieferte die im HTML referenzierten JS- und CSS-Einstiegsdateien und das
+Webmanifest bytegleich aus. `sw.js` hatte dieselben Precache-Einträge,
+aber einen anderen Datei-Hash. Die sechs Sicherheitsheader aus
+`public/_headers` waren in der Produktionsantwort vorhanden. GitHub meldet
+für die Revision grüne Qualitäts- und Cloudflare-Pages-Checks.
+
+Die drei lokalen Tests aus `e2e/pwa.spec.ts` bestanden. Im separaten
+HTTPS-Test mit frischen Chromium- und Edge-Profilen war die Seite online
+erreichbar. Nach erneuter Navigation übernahm der registrierte Service
+Worker die Seite in den geprüften Läufen nicht zuverlässig. Ein anschließendes
+Neuladen ohne Netz schlug fehl. Ursache und Reichweite sind offen. Die
+Produktionsabnahme in [#31](https://github.com/Mauriceklein0611/PersonalOS/issues/31)
+braucht deshalb einen erneuten Test auf der echten Domain. Installation,
+Updatewechsel, Rollback und manuelle Recovery bleiben gesonderte Nachweise.
+
 ## Pages-Projekt anlegen
 
 1. In Cloudflare unter „Workers & Pages“ eine Pages-Anwendung aus dem
